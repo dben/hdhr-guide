@@ -1,9 +1,10 @@
 services:
   hdhr-guide:
-    image: ghcr.io/wildium/hdhr-guide:latest
+    image: ghcr.io/dben/hdhr-guide:latest
     container_name: hdhr-guide
     restart: unless-stopped
     environment:
-      - HDHR_URL=${HDHR_URL}
-      - PORT=${HDHR_GUIDE_PORT:-9000}
+      - HDHR_URL=${HDHR_URL:?Set HDHR_URL in .env}
       - REFRESH_HOURS=${HDHR_GUIDE_REFRESH_HOURS:-12}
+    ports:
+      - "${HDHR_GUIDE_PORT:-9000}:9000"
